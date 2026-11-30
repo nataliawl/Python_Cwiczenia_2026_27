@@ -7,7 +7,10 @@ class Term:
         self.next_term = next_term
 
     def __str__(self):
-        return str(self.value)
+        return f"({self.value}, {self.degree})"
+
+    def __repr__(self):
+        return f"Term{str(self)}"
 
     def __eq__(self, other):
         return self.value == other.value and self.degree == other.degree
