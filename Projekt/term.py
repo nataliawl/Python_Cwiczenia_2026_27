@@ -1,5 +1,4 @@
 class Term:
-    """Klasa reprezentująca jednomian wielomianu."""
 
     def __init__(self, value=None, degree=0, next_term=None):
         self.value = value

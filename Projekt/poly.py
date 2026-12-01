@@ -56,8 +56,7 @@ class Poly:
 		if not self.if_degree(degree): raise ValueError("Nie ma elementu o tej potędze!")
 		if degree == self.degree:
 			if self.head == self.tail:
-				self.head = self.tail = None
-				self.length = 0
+				self.clear()
 			else:
 				self.head = self.head.next_term
 				self.length -= 1
@@ -90,11 +89,16 @@ class Poly:
 		poly_str = []
 		term = self.head
 		while True:
-			poly_str.append(f"{term.value}x^{term.degree}")
+			if term.value < 0:
+				poly_str.append(f"- {term.value}x^{term.degree}")
+			elif term.degree == self.degree:
+				poly_str.append(f"{term.value}x^{term.degree}")
+			else:
+				poly_str.append(f"+ {term.value}x^{term.degree}")
 			term = term.next_term
 			if term is None: break
 
-		return " + ".join(poly_str)
+		return " ".join(poly_str)
 
 	def __repr__(self):
 		return f"Poly({str(self)})"

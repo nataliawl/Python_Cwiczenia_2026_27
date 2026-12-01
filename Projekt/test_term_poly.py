@@ -58,6 +58,14 @@ class TestPoly:
 		polyA.add_term(Term(2, 2))
 		return polyA
 
+	@pytest.fixture(scope="class")
+	def polyA_minus(self):
+		polyA = Poly()
+		polyA.add_term(Term(-3, 3))
+		polyA.add_term(Term(1, 1))
+		polyA.add_term(Term(-2, 2))
+		return polyA
+
 	def test_add_term(self, polyA):
 		assert polyA.length == 3
 		assert polyA.head.value == 3
@@ -98,8 +106,9 @@ class TestPoly:
 		assert polyA.if_degree(1) == True
 		assert polyA.if_degree(4) == False
 
-	def test_str(self, polyA):
+	def test_str(self, polyA, polyA_minus):
 		assert str(polyA) == "3x^3 + 2x^2 + 1x^1"
+		assert str(polyA_minus) == "- 3x^3 - 2x^2 + 1x^1"
 
 	def test_repr(self, polyA):
 		assert repr(polyA) == "Poly(3x^3 + 2x^2 + 1x^1)"
