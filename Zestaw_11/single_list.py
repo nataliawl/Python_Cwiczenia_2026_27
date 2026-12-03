@@ -65,6 +65,11 @@ class SingleList:
             raise ValueError("Pusta lista")
 
         new_tail = self.head
+        if self.head == self.tail:
+            self.head = self.tail = None
+            self.length -= 1
+            return self
+
         while new_tail.next != self.tail:
             new_tail = new_tail.next
 
@@ -78,9 +83,16 @@ class SingleList:
     def join(self, other): # klasy O(1)
     # Węzły z listy other są przepinane do listy self na jej koniec.
     # Po zakończeniu operacji lista other ma być pusta.
-        self.tail.next = other.head
-        self.tail = other.tail
-        self.length += other.length
+        if other.is_empty():
+            return self
+        elif self.is_empty():
+            self.head = other.head
+            self.tail = other.tail
+            self.length = other.length
+        else:
+            self.tail.next = other.head
+            self.tail = other.tail
+            self.length += other.length
         other.clear()
         return self
 

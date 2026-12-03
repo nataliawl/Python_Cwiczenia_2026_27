@@ -8,7 +8,7 @@ class Poly:
 
 	@property
 	def degree(self):
-		if self.head is None: return -1
+		if self.head is None: return 0
 		return self.head.degree
 
 	def clear(self):
@@ -90,7 +90,7 @@ class Poly:
 		term = self.head
 		while True:
 			if term.value < 0:
-				poly_str.append(f"- {term.value}x^{term.degree}")
+				poly_str.append(f"{term.value}x^{term.degree}")
 			elif term.degree == self.degree:
 				poly_str.append(f"{term.value}x^{term.degree}")
 			else:
@@ -171,6 +171,3 @@ class Poly:
 
 	def __ne__(self, other):
 		return not self == other
-
-
-
