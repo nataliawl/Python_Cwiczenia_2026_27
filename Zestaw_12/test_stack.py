@@ -17,7 +17,7 @@ class TestStack:
 		stack.push(2)
 		return stack
 
-	def test_init(self, stack_for_test):
+	def test_init(self):
 		pytest.raises(ValueError, lambda: Stack(-5))
 
 	def test_is_empty(self, stack_for_test):
