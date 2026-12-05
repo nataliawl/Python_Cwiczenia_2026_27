@@ -68,15 +68,16 @@ class SingleList:
         if self.head == self.tail:
             self.head = self.tail = None
             self.length -= 1
-            return self
+            return new_tail
 
         while new_tail.next != self.tail:
             new_tail = new_tail.next
 
         new_tail.next = None
+        old_tail = self.tail
         self.tail = new_tail
         self.length -= 1
-        return self
+        return old_tail
 
 
 
