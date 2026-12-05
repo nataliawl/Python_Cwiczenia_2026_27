@@ -19,6 +19,12 @@ class TestSingleList:
 		assert old_tail == Node(33)
 		assert slist.tail == Node(11)
 
+		one_list = SingleList()
+		one_list.insert_head(Node(11))
+		one_list_tail = one_list.remove_tail()
+		assert one_list_tail == Node(11)
+		assert one_list.head is None and one_list.tail is None
+
 	def test_clear(self):
 		slist = SingleList()
 		slist.insert_head(Node(11))
