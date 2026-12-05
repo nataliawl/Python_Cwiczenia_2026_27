@@ -1,14 +1,18 @@
 from term import Term
 
 class Poly:
-	def __init__(self):
+	def __init__(self, terms=None):
 		self.length = 0
 		self.head: Term = None
 		self.tail: Term = None
+		if terms:
+			for term in terms:
+				self.add_term(Term(term.value, term.degree))
 
 	@property
 	def degree(self):
-		if self.head is None: return 0
+		if self.head is None:
+			return 0
 		return self.head.degree
 
 	def clear(self):
@@ -17,14 +21,21 @@ class Poly:
 		self.length = 0
 
 	def __getitem__(self, key):
-		if not self.if_degree(key) or self.empty(): return 0
+		if not self.if_degree(key) or self.empty():
+			return 0
+
 		pom_term = self.head
-		while pom_term.degree != key: pom_term = pom_term.next_term
+		while pom_term.degree != key:
+			pom_term = pom_term.next_term
+
 		return pom_term.value
 
 	def add_term(self, term: Term):
-		if term is None: raise TypeError("term nie może być None!")
-		if term.value == 0: return
+		if term is None:
+			raise TypeError("term nie może być None!")
+		if term.value == 0:
+			return
+
 		if self.empty():
 			self.head = self.tail = term
 			self.length += 1
@@ -47,13 +58,18 @@ class Poly:
 					pom_term.next_term = term
 					self.length += 1
 					break
-				else: pom_term = pom_term.next_term
+				else:
+					pom_term = pom_term.next_term
 
-		if self[term.degree] == 0: self.del_term(term.degree)
+		if self[term.degree] == 0:
+			self.del_term(term.degree)
 
 	def del_term(self, degree):
-		if self.empty(): raise ValueError("Lista jest pusta!")
-		if not self.if_degree(degree): raise ValueError("Nie ma elementu o tej potędze!")
+		if self.empty():
+			raise ValueError("Lista jest pusta!")
+		if not self.if_degree(degree):
+			raise ValueError("Nie ma elementu o tej potędze!")
+
 		if degree == self.degree:
 			if self.head == self.tail:
 				self.clear()
@@ -85,23 +101,31 @@ class Poly:
 		return self.length == 0
 
 	def __str__(self):
-		if self.empty(): return "0"
+		if self.empty():
+			return "0"
+
 		poly_str = []
 		term = self.head
 		while True:
-			if term.value < 0:
+			if term.degree == self.degree:
 				poly_str.append(f"{term.value}x^{term.degree}")
-			elif term.degree == self.degree:
-				poly_str.append(f"{term.value}x^{term.degree}")
+			elif term.value < 0:
+				poly_str.append(f"- {abs(term.value)}x^{term.degree}")
 			else:
 				poly_str.append(f"+ {term.value}x^{term.degree}")
 			term = term.next_term
-			if term is None: break
+			if term is None:
+				break
 
 		return " ".join(poly_str)
 
 	def __repr__(self):
-		return f"Poly({str(self)})"
+		repr_terms = []
+		pom_term = self.head
+		while pom_term is not None:
+			repr_terms.append(repr(pom_term))
+			pom_term = pom_term.next_term
+		return f"Poly([{', '.join(repr_terms)}])"
 
 	def __add__(self, other):
 		if not isinstance(other, Poly):
@@ -138,9 +162,13 @@ class Poly:
 		return new_poly
 
 	def __mul__(self, other):
+		if not isinstance(other, Poly):
+			raise TypeError("Można mnożyć ze sobą tylko obiekty klasy Poly!")
+
+
 		new_poly = Poly()
-		if not isinstance(other, Poly): raise TypeError("Można mnożyć ze sobą tylko obiekty klasy Poly!")
-		if self.empty() or other.empty(): return new_poly
+		if self.empty() or other.empty():
+			return new_poly
 
 		self_term = self.head
 		while self_term is not None:
@@ -153,6 +181,8 @@ class Poly:
 		return new_poly
 
 	def horner(self, value):
+		if self.empty():
+			return 0
 		pom_term = self.head.next_term
 		result = self.head.value
 		for i in range(1, self.degree + 1):
@@ -166,7 +196,9 @@ class Poly:
 
 	def __eq__(self, other):
 		new_poly = self - other
-		if new_poly.empty(): return True
+		if new_poly.empty():
+			return True
+
 		return False
 
 	def __ne__(self, other):

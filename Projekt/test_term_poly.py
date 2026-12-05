@@ -34,11 +34,7 @@ class TestPoly:
 
 	@pytest.fixture(scope="class")
 	def polyA(self):
-		polyA = Poly()
-		polyA.add_term(Term(3, 3))
-		polyA.add_term(Term(1, 1))
-		polyA.add_term(Term(2, 2))
-		return polyA
+		return Poly([Term(3, 3), Term(2, 2), Term(1, 1)])
 
 	@pytest.fixture(scope="class")
 	def polyB(self):
@@ -52,35 +48,33 @@ class TestPoly:
 
 	@pytest.fixture(scope="class")
 	def polyA_clone(self):
-		polyA = Poly()
-		polyA.add_term(Term(3, 3))
-		polyA.add_term(Term(1, 1))
-		polyA.add_term(Term(2, 2))
-		return polyA
+		return Poly([Term(3, 3), Term(2, 2), Term(1, 1)])
 
 	@pytest.fixture(scope="class")
 	def polyA_minus(self):
-		polyA = Poly()
-		polyA.add_term(Term(-3, 3))
-		polyA.add_term(Term(1, 1))
-		polyA.add_term(Term(-2, 2))
-		return polyA
+		return Poly([Term(-3, 3), Term(-2, 2), Term(1, 1)])
 
-	def test_add_term(self, polyA):
+	def test_init(self, polyA, polyB):
 		assert polyA.length == 3
 		assert polyA.head.value == 3
 		assert polyA.tail.value == 1
 		assert polyA.degree == 3
-		pytest.raises(TypeError, lambda: polyA.add_term())
 
-		polyA.add_term(Term(3, 3))
-		assert polyA.length == 3
-		assert polyA.head.value == 6
-		assert polyA.tail.value == 1
-		assert polyA.degree == 3
+	def test_add_term(self, polyB):
+		assert polyB.length == 5
+		assert polyB.head.value == 5
+		assert polyB.tail.value == 1
+		assert polyB.degree == 5
+		pytest.raises(TypeError, lambda: polyB.add_term())
 
-		polyA.del_term(3)
-		polyA.add_term(Term(3, 3))
+		polyB.add_term(Term(5, 5))
+		assert polyB.length == 5
+		assert polyB.head.value == 10
+		assert polyB.tail.value == 1
+		assert polyB.degree == 5
+
+		polyB.del_term(5)
+		polyB.add_term(Term(5, 5))
 
 	def test_del_term(self, polyA):
 		polyA.del_term(2)
@@ -108,10 +102,10 @@ class TestPoly:
 
 	def test_str(self, polyA, polyA_minus):
 		assert str(polyA) == "3x^3 + 2x^2 + 1x^1"
-		assert str(polyA_minus) == "- 3x^3 - 2x^2 + 1x^1"
+		assert str(polyA_minus) == "-3x^3 - 2x^2 + 1x^1"
 
 	def test_repr(self, polyA):
-		assert repr(polyA) == "Poly(3x^3 + 2x^2 + 1x^1)"
+		assert repr(polyA) == "Poly([Term(3, 3), Term(2, 2), Term(1, 1)])"
 
 	def test_empty(self, polyA):
 		empty_poly = Poly()
@@ -120,7 +114,7 @@ class TestPoly:
 
 	def test_degree(self, polyA):
 		empty_poly = Poly()
-		assert empty_poly.degree == -1
+		assert empty_poly.degree == 0
 		assert polyA.degree == 3
 
 	def test_clear(self):
@@ -131,7 +125,7 @@ class TestPoly:
 		assert clear_poly.length == 0
 		assert clear_poly.head is None
 		assert clear_poly.tail is None
-		assert clear_poly.degree == -1
+		assert clear_poly.degree == 0
 
 	def test_getitem(self, polyA):
 		empty_poly = Poly()
@@ -147,7 +141,7 @@ class TestPoly:
 	def test_sub(self, polyA, polyB):
 		polyAB = polyA - polyB
 		polyBA = polyB - polyA
-		assert str(polyAB) == "-5x^5 + -4x^4"
+		assert str(polyAB) == "-5x^5 - 4x^4"
 		assert str(polyBA) == "5x^5 + 4x^4"
 		pytest.raises(TypeError, lambda: polyAB - Term(3, 3))
 
