@@ -47,7 +47,7 @@ powiązanych pojedynczo i posortowanych.
 odjęcie jednego od drugiego
 - horner: wyliczanie wartości wielomianu dla danej wartości/x
 - \_\_str__: wyświetlanie wielomianu np. "10*x^4 + 2*x^3 + 5*x^2 + 6*x^1"
-- \_\_repr__: wyświetlanie wielomianu np. "Poly(10*x^4 + 2*x^3 + 5*x^2 + 6*x^1)"
+- \_\_repr__: zwraca string przedstawiający jednomian: "Poly([Term($value_1$, $degree_1$), Term($value_2$, $degree_2$), ... , Term($value_n$, $degree_n$)])", gdzie $n$ to liczba jednomianów w wielomianie
 - add_term: dodawanie jednomianu do istniejącego wielomianu. Funkcja służy
 do wstępnego tworzenia wielomianów
 - del_term: usuniecie jednomianu z istniejącego wielomianu
@@ -56,4 +56,5 @@ do wstępnego tworzenia wielomianów
 - \_\_getitem__: odczytuje współczynnik dla danego stopnia (zwraca 0, jeśli jednomian o danym stopniu nie istnieje)
 - degree: zwraca stopień wielomianu
 - clear: "czyści" wielomian
+- \_\_iter__ : iterator, który zwraca kolejne jednomiany wielomianu jako obiekty klasy Poly
 

@@ -53,14 +53,14 @@ class Poly:
 				if term.degree == pom_term.degree:
 					pom_term.value += term.value
 					break
-				elif pom_term.degree > term.degree > pom_term.next_term.degree:
+				elif pom_term.next_term is not None and pom_term.degree > term.degree > pom_term.next_term.degree:
 					term.next_term = pom_term.next_term
 					pom_term.next_term = term
 					self.length += 1
 					break
 				else:
 					pom_term = pom_term.next_term
-
+		print(str(self))
 		if self[term.degree] == 0:
 			self.del_term(term.degree)
 
@@ -109,6 +109,11 @@ class Poly:
 		while True:
 			if term.degree == self.degree:
 				poly_str.append(f"{term.value}x^{term.degree}")
+			elif term.degree == 0:
+				if term.value < 0:
+					poly_str.append(f"- {term.value}")
+				else:
+					poly_str.append(f"+ {term.value}")
 			elif term.value < 0:
 				poly_str.append(f"- {abs(term.value)}x^{term.degree}")
 			else:
@@ -203,3 +208,11 @@ class Poly:
 
 	def __ne__(self, other):
 		return not self == other
+
+	def __iter__(self):
+		pom_term = self.head
+		while pom_term is not None:
+			yield Poly([Term(pom_term.value, pom_term.degree)])
+			pom_term = pom_term.next_term
+
+

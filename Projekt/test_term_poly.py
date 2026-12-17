@@ -32,11 +32,12 @@ class TestTerm:
 
 class TestPoly:
 
-	@pytest.fixture(scope="class")
+	@pytest.fixture
 	def polyA(self):
-		return Poly([Term(3, 3), Term(2, 2), Term(1, 1)])
+		polyA = Poly([Term(3, 3), Term(2, 2), Term(1, 1)])
+		return polyA
 
-	@pytest.fixture(scope="class")
+	@pytest.fixture
 	def polyB(self):
 		polyB = Poly()
 		polyB.add_term(Term(5, 5))
@@ -46,11 +47,11 @@ class TestPoly:
 		polyB.add_term(Term(1, 1))
 		return polyB
 
-	@pytest.fixture(scope="class")
+	@pytest.fixture
 	def polyA_clone(self):
 		return Poly([Term(3, 3), Term(2, 2), Term(1, 1)])
 
-	@pytest.fixture(scope="class")
+	@pytest.fixture
 	def polyA_minus(self):
 		return Poly([Term(-3, 3), Term(-2, 2), Term(1, 1)])
 
@@ -73,11 +74,9 @@ class TestPoly:
 		assert polyB.tail.value == 1
 		assert polyB.degree == 5
 
-		polyB.del_term(5)
-		polyB.add_term(Term(5, 5))
-
 	def test_del_term(self, polyA):
 		polyA.del_term(2)
+		print(str(polyA))
 		assert polyA.length == 2
 		assert polyA.head.value == 3
 		assert polyA.tail.value == 1
@@ -93,8 +92,6 @@ class TestPoly:
 		pytest.raises(ValueError, lambda: empty_poly.del_term(2))
 		pytest.raises(ValueError, lambda: polyA.del_term(2))
 
-		polyA.add_term(Term(3, 3))
-		polyA.add_term(Term(2, 2))
 
 	def test_if_degree(self, polyA):
 		assert polyA.if_degree(1) == True
@@ -164,6 +161,19 @@ class TestPoly:
 		assert (polyA != polyB) == True
 		assert (polyA != polyA_clone) == False
 
+	def test_iter(self, polyA):
+		iter_A = iter(polyA)
+		assert next(iter_A) == Poly([Term(3, 3)])
+		assert next(iter_A) == Poly([Term(2, 2)])
+		assert next(iter_A) == Poly([Term(1, 1)])
+		pytest.raises(StopIteration, lambda: next(iter_A))
+
+		iter_AA = iter(polyA)
+		pom_poly = Poly()
+		for poly in iter_AA:
+			pom_poly = pom_poly + poly
+
+		assert pom_poly == polyA
 
 
 
