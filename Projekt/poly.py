@@ -60,7 +60,6 @@ class Poly:
 					break
 				else:
 					pom_term = pom_term.next_term
-		print(str(self))
 		if self[term.degree] == 0:
 			self.del_term(term.degree)
 
